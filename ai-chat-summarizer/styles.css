@@ -1,0 +1,336 @@
+/* ============================================================
+   AI Chat Summarizer — Terminal/Techy Theme
+   ============================================================ */
+
+:root {
+  --bg-main: #06060a;
+  --bg-card: #0d0d12;
+  --bg-card-alt: #101018;
+  --text-main: #f1f5f9;
+  --text-muted: #64748b;
+  --text-dim: #3f3f4a;
+  --border: #1e1e26;
+  --border-bright: #2a2a35;
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  --primary: #6366f1;
+  --primary-2: #8b5cf6;
+  --primary-glow: rgba(99, 102, 241, 0.45);
+
+  --secondary: #14141c;
+  --secondary-hover: #1a1a24;
+  --secondary-border: #2a2a35;
+
+  --accent-cyan: #22d3ee;
+  --accent-green: #10b981;
+  --accent-red: #f43f5e;
+
+  --brand-chatgpt: #10a37f;
+  --brand-claude: #d97757;
+  --brand-gemini: #4285f4;
+  --brand-grok: #f55036;
+  --brand-deepseek: #2563eb;
+
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 10px;
+  font-family: var(--mono);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(99, 102, 241, 0.08), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgba(34, 211, 238, 0.06), transparent 45%),
+    var(--bg-main);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Faint scanline texture for the "terminal" feel */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 0;
+}
+
+/* ---------------- Card Container ---------------- */
+.card {
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-card-alt) 100%);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.08),
+    0 20px 40px -20px rgba(0, 0, 0, 0.7),
+    0 0 30px -10px var(--primary-glow);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Animated gradient top border */
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--accent-cyan), var(--primary-2), var(--primary));
+  background-size: 300% 100%;
+  animation: cs-gradient-slide 6s linear infinite;
+  z-index: 2;
+}
+
+@keyframes cs-gradient-slide {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 300% 0%; }
+}
+
+/* ---------------- Header ---------------- */
+.card-header {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: linear-gradient(90deg, #f1f5f9, #a5b4fc 60%, var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-header h2::before {
+  content: "> ";
+  color: var(--accent-cyan);
+  -webkit-text-fill-color: var(--accent-cyan);
+}
+
+/* Pulsing live status dot */
+.card-header::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background-color: var(--accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-cyan), 0 0 20px rgba(34, 211, 238, 0.4);
+  animation: cs-pulse 2s ease-in-out infinite;
+}
+
+@keyframes cs-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.8); }
+}
+
+/* ---------------- Body ---------------- */
+.card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.action-section {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.divider {
+  border: 0;
+  height: 1px;
+  margin: 0;
+  background: linear-gradient(90deg, transparent, var(--border-bright) 20%, var(--border-bright) 80%, transparent);
+}
+
+.links-section h3 {
+  margin: 0 0 9px 0;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.links-section h3::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary-2);
+  box-shadow: 0 0 6px var(--primary-2);
+}
+
+/* ---------------- Quick Launch Grid ---------------- */
+.grid-links {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+/* ---------------- Buttons & Links ---------------- */
+.btn, .launch-link {
+  font-family: inherit;
+  box-sizing: border-box;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  letter-spacing: 0.01em;
+}
+
+.btn {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #ffffff;
+  box-shadow: 0 4px 14px -4px rgba(99, 102, 241, 0.55);
+}
+
+.btn-primary::before {
+  content: "⚡";
+  font-size: 11px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px -4px rgba(99, 102, 241, 0.75), 0 0 0 1px rgba(139, 92, 246, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: #cbd5e1;
+  border: 1px solid var(--secondary-border);
+}
+
+.btn-secondary::before {
+  content: "⌘";
+  font-size: 11px;
+  color: var(--accent-cyan);
+}
+
+.btn-secondary:hover {
+  background: var(--secondary-hover);
+  border-color: var(--accent-cyan);
+  color: #ffffff;
+  box-shadow: 0 0 14px -4px rgba(34, 211, 238, 0.35);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+/* Quick launch tiles */
+.launch-link {
+  padding: 9px 8px;
+  text-decoration: none;
+  background: var(--secondary);
+  color: #8b93a7;
+  border: 1px solid var(--secondary-border);
+  font-size: 11px;
+}
+
+.launch-link:hover {
+  background: #16161f;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.launch-link:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.link-chatgpt:hover  { border-color: var(--brand-chatgpt);  box-shadow: 0 4px 14px -4px rgba(16, 163, 127, 0.35); }
+.link-claude:hover   { border-color: var(--brand-claude);   box-shadow: 0 4px 14px -4px rgba(217, 119, 87, 0.35); }
+.link-gemini:hover   { border-color: var(--brand-gemini);   box-shadow: 0 4px 14px -4px rgba(66, 133, 244, 0.35); }
+.link-grok:hover     { border-color: var(--brand-grok);     box-shadow: 0 4px 14px -4px rgba(245, 80, 54, 0.35); }
+.link-deepseek:hover { border-color: var(--brand-deepseek); box-shadow: 0 4px 14px -4px rgba(37, 99, 235, 0.35); }
+
+/* ---------------- Footer / Status ---------------- */
+.card-footer {
+  min-height: 26px;
+  padding: 0 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+#status {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+#status:not(:empty) {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-bright);
+}
+
+/* ---------------- Scrollbar (in case content grows) ---------------- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-bright);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------- Responsive tweak for smaller popup contexts ---------------- */
+@media (max-width: 300px) {
+  body { width: 260px; }
+  .grid-links { grid-template-columns: 1fr; }
+}
